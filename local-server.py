@@ -270,6 +270,21 @@ class Handler(SimpleHTTPRequestHandler):
         return super().send_head()
 
 
+class Server(ThreadingHTTPServer):
+    # リクエストごとにスレッドを立てて同時処理する（1件の遅い/切れた
+    # リクエストが後続を全部詰まらせないようにする）。
+    daemon_threads = True
+
+    def handle_error(self, request, client_address):
+        # BrokenPipeError / ConnectionResetError は、クライアント
+        # （Safari）が応答の途中で接続を切ったときに起きる無害な
+        # エラー。トレースバックを出さず静かに無視する。
+        exc = sys.exc_info()[1]
+        if isinstance(exc, (BrokenPipeError, ConnectionResetError)):
+            return
+        super().handle_error(request, client_address)
+
+
 def main():
     if not os.path.isfile(os.path.join(STATIC_DIR, "index.html")):
         print(
@@ -277,7 +292,7 @@ def main():
             " client/dist などに画面一式があるか確認してください。",
             file=sys.stderr,
         )
-    server = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
+    server = Server(("0.0.0.0", PORT), Handler)
     print(f"UI状態サンプル ローカル版: http://localhost:{PORT}/")
     print(f"  画面フォルダ: {STATIC_DIR}")
     print(f"  DB: {DB_PATH}")
