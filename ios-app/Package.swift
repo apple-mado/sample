@@ -24,7 +24,7 @@ let package = Package(
             supportedInterfaceOrientations: [
                 .portrait,
                 .landscapeLeft,
-                .landscapeRight(.when(device: .pad))
+                .landscapeRight
             ],
             additionalInfoPlistContentFilePath: "AdditionalInfo.plist"
         )
