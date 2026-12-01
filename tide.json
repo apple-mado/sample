@@ -1,4 +1,4 @@
 {
   "runtime": "node",
-  "entry": "probe-server.mjs"
+  "entry": "local-server.mjs"
 }
