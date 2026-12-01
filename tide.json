@@ -1,0 +1,4 @@
+{
+  "runtime": "python",
+  "entry": "local-server.py"
+}
