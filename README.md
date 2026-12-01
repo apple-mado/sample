@@ -33,10 +33,9 @@ Muse の保存型Space（fullstack）を、iPhone 単体・オフラインで開
 | ファイル | 役割 |
 |---|---|
 | `tide.json` | Tide の実行設定。`{"runtime": "node", "entry": "local-server.mjs"}` |
-| `local-server.mjs` | 偽サーバーの Node版（本命）。ポート8765、状態は `local-state.json` に保存 |
-| `local-server.py` | 偽サーバーの Python版（参考。Juno 等の Python が動く環境用） |
+| `local-server.mjs` | 偽サーバー（Node版、この1本のみ）。ポート8765、状態は `local-state.json` に保存 |
 | `local-state.json` | 端末側で編集した状態。Tide が自動生成・更新する。これを push して書き戻す |
-| `app.db.b64` | 持ち運び用 DB（app.db の Base64）。Python 経路で使う |
+| `app.db.b64` | 持ち運び用 DB（app.db の Base64）。Muse 側との受け渡し用 |
 
 ## tide.json について
 
