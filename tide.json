@@ -1,4 +1,4 @@
 {
-  "runtime": "python",
-  "entry": "local-server.py"
+  "runtime": "node",
+  "entry": "probe-server.mjs"
 }
