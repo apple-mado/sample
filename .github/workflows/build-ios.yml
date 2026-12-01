@@ -1,0 +1,48 @@
+name: Build SpaceRunner IPA
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ios-app/**'
+      - '.github/workflows/build-ios.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: ios-app
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          sudo xcode-select -s /Applications/Xcode.app/Contents/Developer || true
+          xcodebuild -version
+
+      - name: Build app (no code signing)
+        run: |
+          xcodebuild -scheme SpaceRunner \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Package IPA
+        run: |
+          APP_PATH=$(find DerivedData/Build/Products -name 'SpaceRunner.app' -type d | head -1)
+          echo "App: $APP_PATH"
+          test -n "$APP_PATH"
+          rm -rf Payload SpaceRunner.ipa
+          mkdir Payload
+          cp -R "$APP_PATH" Payload/
+          zip -qry SpaceRunner.ipa Payload
+          ls -la SpaceRunner.ipa
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: SpaceRunner-ipa
+          path: ios-app/SpaceRunner.ipa
