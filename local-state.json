@@ -1,0 +1,12 @@
+{
+  "checkA": true,
+  "checkB": true,
+  "checkC": true,
+  "checkD": false,
+  "toggleNotify": true,
+  "toggleExtra": true,
+  "sliderValue": 32,
+  "titleText": "今日はいい天気",
+  "memoText": "寒いわ！\n",
+  "updatedAt": "2026-12-01T13:26:59.642Z"
+}
