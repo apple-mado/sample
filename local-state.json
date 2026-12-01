@@ -2,11 +2,11 @@
   "checkA": true,
   "checkB": true,
   "checkC": true,
-  "checkD": false,
+  "checkD": true,
   "toggleNotify": true,
   "toggleExtra": true,
-  "sliderValue": 32,
-  "titleText": "今日はいい天気",
-  "memoText": "寒いわ！\n",
-  "updatedAt": "2026-12-01T13:26:59.642Z"
+  "sliderValue": 100,
+  "titleText": "明日は晴れ",
+  "memoText": "ときどきくもり\n",
+  "updatedAt": "2026-12-01T14:03:09.479Z"
 }
