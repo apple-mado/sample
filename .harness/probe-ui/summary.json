@@ -1,0 +1,13 @@
+{
+  "schema_version": "hatch.probe_ui_summary.v1",
+  "slug": "uizhuang-tai-sanpuru",
+  "session_id": "e5d8b750-93fc-4f2e-a760-55cb82ac2f1c",
+  "observes": 0,
+  "acts": 0,
+  "acts_ok": 0,
+  "interactive_nodes": 0,
+  "viewports_seen": [
+    "mobile"
+  ],
+  "findings": []
+}

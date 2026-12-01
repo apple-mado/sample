@@ -1,0 +1,9 @@
+{
+  "design_brief": {
+    "aesthetic": "実験ノート／計器パネル風 — 観察しやすく、値の変化が一目で追える明快なレイアウト",
+    "colors": "primary teal #0f766e、背景 #f2f2f7、表面 #ffffff、文字 #1c1c1e、補助 #6b7280、アクセント amber #d97706（スライダー高温域）と rose #e11d48（完了強調）",
+    "hero_element": "画面最上部の進捗ダッシュボード — チェック数に応じた大きなプログレスバーと「N/4 完了」表示、完了時の色変化が保存状態を象徴する",
+    "moment": "マスターがスマホでチェックやスライダーを触り、ページを再読み込みしても値が残っているか、その場で目視確認する瞬間",
+    "typography": "見出し・本文: 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', system-ui, sans-serif / DB値表示: ui-monospace, SFMono-Regular, Menlo, monospace"
+  }
+}

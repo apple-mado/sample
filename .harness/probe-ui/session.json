@@ -1,0 +1,8 @@
+{
+  "schema_version": "hatch.probe_ui_session.v1",
+  "socket": "/home/hatch/workspace/ts-spaces/uizhuang-tai-sanpuru/.harness/probe-ui/sock",
+  "slug": "uizhuang-tai-sanpuru",
+  "url": "https://artifact-capture.invalid/spaces/v2/hatch-audit-50e60443-a48b-41a4-a9be-b6582adb74d3/",
+  "audit_session_id": "e5d8b750-93fc-4f2e-a760-55cb82ac2f1c",
+  "pid": 8427
+}
